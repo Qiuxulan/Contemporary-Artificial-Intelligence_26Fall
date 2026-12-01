@@ -1,0 +1,317 @@
+{
+  "overall_acc": 0.7586,
+  "per_class_acc": {
+    "airplane": 0.796,
+    "automobile": 0.894,
+    "bird": 0.632,
+    "cat": 0.569,
+    "deer": 0.731,
+    "dog": 0.63,
+    "frog": 0.773,
+    "horse": 0.843,
+    "ship": 0.889,
+    "truck": 0.829
+  },
+  "top_confusions": [
+    {
+      "true": "dog",
+      "pred": "cat",
+      "count": 162
+    },
+    {
+      "true": "cat",
+      "pred": "dog",
+      "count": 148
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "count": 103
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "count": 92
+    },
+    {
+      "true": "bird",
+      "pred": "deer",
+      "count": 86
+    },
+    {
+      "true": "airplane",
+      "pred": "ship",
+      "count": 78
+    },
+    {
+      "true": "bird",
+      "pred": "airplane",
+      "count": 74
+    },
+    {
+      "true": "dog",
+      "pred": "horse",
+      "count": 72
+    },
+    {
+      "true": "frog",
+      "pred": "deer",
+      "count": 58
+    },
+    {
+      "true": "bird",
+      "pred": "cat",
+      "count": 57
+    }
+  ],
+  "n_test": 10000,
+  "confusion_matrix": [
+    [
+      796,
+      30,
+      30,
+      11,
+      11,
+      2,
+      6,
+      10,
+      78,
+      26
+    ],
+    [
+      15,
+      894,
+      5,
+      3,
+      0,
+      0,
+      2,
+      7,
+      23,
+      51
+    ],
+    [
+      74,
+      5,
+      632,
+      57,
+      86,
+      36,
+      31,
+      55,
+      17,
+      7
+    ],
+    [
+      33,
+      11,
+      46,
+      569,
+      52,
+      148,
+      45,
+      48,
+      29,
+      19
+    ],
+    [
+      22,
+      2,
+      41,
+      43,
+      731,
+      19,
+      22,
+      103,
+      12,
+      5
+    ],
+    [
+      17,
+      5,
+      35,
+      162,
+      50,
+      630,
+      13,
+      72,
+      10,
+      6
+    ],
+    [
+      11,
+      10,
+      35,
+      47,
+      58,
+      25,
+      773,
+      23,
+      10,
+      8
+    ],
+    [
+      19,
+      2,
+      14,
+      21,
+      37,
+      39,
+      3,
+      843,
+      11,
+      11
+    ],
+    [
+      47,
+      31,
+      5,
+      5,
+      4,
+      1,
+      1,
+      2,
+      889,
+      15
+    ],
+    [
+      24,
+      92,
+      3,
+      4,
+      3,
+      3,
+      1,
+      4,
+      37,
+      829
+    ]
+  ],
+  "misclassified": [
+    {
+      "true": "airplane",
+      "pred": "bird",
+      "confidence": 0.9468593001365662
+    },
+    {
+      "true": "automobile",
+      "pred": "airplane",
+      "confidence": 0.941364049911499
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "confidence": 0.9378064274787903
+    },
+    {
+      "true": "dog",
+      "pred": "cat",
+      "confidence": 0.9368556141853333
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "confidence": 0.9363831281661987
+    },
+    {
+      "true": "bird",
+      "pred": "horse",
+      "confidence": 0.9362253546714783
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "confidence": 0.9353110194206238
+    },
+    {
+      "true": "bird",
+      "pred": "cat",
+      "confidence": 0.934499204158783
+    },
+    {
+      "true": "ship",
+      "pred": "automobile",
+      "confidence": 0.9340031147003174
+    },
+    {
+      "true": "cat",
+      "pred": "bird",
+      "confidence": 0.933506190776825
+    },
+    {
+      "true": "ship",
+      "pred": "airplane",
+      "confidence": 0.9329085350036621
+    },
+    {
+      "true": "truck",
+      "pred": "ship",
+      "confidence": 0.931926965713501
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "confidence": 0.9316332340240479
+    },
+    {
+      "true": "airplane",
+      "pred": "ship",
+      "confidence": 0.9313814640045166
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "confidence": 0.931352972984314
+    },
+    {
+      "true": "bird",
+      "pred": "horse",
+      "confidence": 0.9312980771064758
+    },
+    {
+      "true": "automobile",
+      "pred": "truck",
+      "confidence": 0.9310043454170227
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "confidence": 0.9305973052978516
+    },
+    {
+      "true": "airplane",
+      "pred": "ship",
+      "confidence": 0.9304872751235962
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "confidence": 0.9304839968681335
+    },
+    {
+      "true": "truck",
+      "pred": "automobile",
+      "confidence": 0.9303120374679565
+    },
+    {
+      "true": "ship",
+      "pred": "airplane",
+      "confidence": 0.9302326440811157
+    },
+    {
+      "true": "cat",
+      "pred": "dog",
+      "confidence": 0.9301066994667053
+    },
+    {
+      "true": "cat",
+      "pred": "airplane",
+      "confidence": 0.9300937652587891
+    },
+    {
+      "true": "deer",
+      "pred": "horse",
+      "confidence": 0.9299086928367615
+    }
+  ]
+}

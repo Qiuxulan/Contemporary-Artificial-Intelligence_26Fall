@@ -226,3 +226,10 @@ __marimo__/
 
 # Keep the final report source available for reproducible PDF export
 !/Project2/report/report.md
+
+# Project3: dataset, logs and model checkpoints stay local
+/Project3/data/
+/Project3/logs/
+/Project3/results/*/checkpoints/
+/Project3/当代人工智能作业三.pdf
+!/Project3/report/report.md
