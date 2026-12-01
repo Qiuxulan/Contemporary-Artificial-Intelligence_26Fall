@@ -1,7 +1,6 @@
 """Small Vision Transformer for training from scratch on 32x32 CIFAR-10.
 
-The standard ViT-B/16 produces only 2x2=4 patches on 32x32 inputs, which is
-too short a sequence for self-attention to be meaningful. This small variant
+Using 16x16 patches on 32x32 inputs produces 2x2=4 patches. This small variant
 uses patch size 4 (8x8 = 64 patches) with a pre-LN encoder, following the
 architecture of Dosovitskiy et al., "An Image is Worth 16x16 Words" (2020).
 """

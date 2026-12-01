@@ -11,7 +11,7 @@ from .attention import SEBlock
 class BasicBlock(nn.Module):
     # 残差块：输出 = ReLU(F(x) + shortcut(x))
     # 旁路让梯度可经恒等路径直接回传，使深网络可稳定优化；
-    # 网络只需学习相对恒等映射的"残差"F(x)，层学不动时退化为直通也不会更差
+    # 网络学习相对shortcut的"残差"F(x)，但不保证实际训练性能一定改善
 
     expansion = 1  # 输出通道 = out_ch × expansion；为ResNet-50的bottleneck块(×4)预留的接口
 
@@ -54,7 +54,7 @@ class ResNet(nn.Module):
             nn.BatchNorm2d(64),
             nn.ReLU(inplace=True),
         )
-        # 4个阶段：通道64->128->256->512，空间32->16->8->4（每阶段首块stride=2降采样）
+        # 4个阶段：通道64->128->256->512，空间32->16->8->4（仅后三阶段首块stride=2）
         self.layer1 = self._make_layer(block, 64, layers[0], 1)
         self.layer2 = self._make_layer(block, 128, layers[1], 2)
         self.layer3 = self._make_layer(block, 256, layers[2], 2)

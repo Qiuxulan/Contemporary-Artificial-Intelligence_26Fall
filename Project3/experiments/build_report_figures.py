@@ -53,25 +53,55 @@ def augmentation():
 
 
 def attention():
-    figure, axes = plt.subplots(1, 2, figsize=(10, 3.2))
-    for name, label in (("standard", "CNN"), ("cnn_se", "CNN + SE"),
-                        ("resnet", "ResNet18"), ("resnet_se", "ResNet18 + SE")):
+    figure, axes = plt.subplots(1, 3, figsize=(13.5, 4.5),
+                                gridspec_kw={"width_ratios": (1.1, 1.5, 1.3)})
+    models = (("standard", "CNN"), ("cnn_se", "CNN + SE"),
+              ("resnet", "ResNet18"), ("resnet_se", "ResNet18 + SE"))
+    best_validation, test_scores, minimum_scores = [], [], []
+    for name, label in models:
         history = read_result(name, "history.json")
+        result = read_result(name, "eval.json")
+        best_validation.append(100 * max(record["val_acc"] for record in history))
+        test_scores.append(100 * result["overall_acc"])
+        minimum_scores.append(100 * min(result["per_class_acc"].values()))
         axes[0].plot([record["epoch"] for record in history],
                      [100 * record["val_acc"] for record in history], label=label)
     axes[0].set(xlabel="Epoch", ylabel="Validation accuracy (%)", ylim=(85, 96),
-                title="Validation curves (85-96% detail)")
-    axes[0].legend(fontsize=8)
+                title="Validation curves")
+    axes[0].legend(fontsize=10)
+    positions = np.arange(len(models))
+    for offset, scores, label, color in (
+        (-0.24, best_validation, "Best validation", PALETTE[0]),
+        (0, test_scores, "Test", PALETTE[1]),
+        (0.24, minimum_scores, "Minimum class (cat)", PALETTE[2]),
+    ):
+        bars = axes[1].barh(positions + offset, scores, height=0.22,
+                            label=label, color=color)
+        axes[1].bar_label(bars, fmt="%.2f%%", fontsize=10, padding=3)
+    labels = [label for name, label in models]
+    axes[1].set(yticks=positions, yticklabels=labels, xlim=(0, 115),
+                xlabel="Accuracy (%)", title="Overall and minimum-class accuracy")
+    axes[1].invert_yaxis()
+    handles, labels = axes[1].get_legend_handles_labels()
+    figure.legend(handles, labels, fontsize=10, ncol=3,
+                  loc="lower center", bbox_to_anchor=(0.5, 1))
+    axes[1].grid(axis="x", alpha=0.2)
     classes = ["cat", "bird", "dog", "airplane"]
     positions = np.arange(len(classes))
     for offset, name, label in ((-0.2, "standard", "CNN"), (0.2, "cnn_se", "CNN + SE")):
         scores = read_result(name, "eval.json")["per_class_acc"]
-        bars = axes[1].bar(positions + offset, [100 * scores[name] for name in classes],
+        bars = axes[2].bar(positions + offset, [100 * scores[name] for name in classes],
                            width=0.4, label=label, color=PALETTE[0] if offset < 0 else PALETTE[1])
-        axes[1].bar_label(bars, fmt="%.1f", fontsize=8)
-    axes[1].set(xticks=positions, xticklabels=classes, ylim=(0, 115),
+        axes[2].bar_label(bars, fmt="%.1f", fontsize=9,
+                          padding=3 if offset < 0 else 20)
+    axes[2].set(xticks=positions, xticklabels=classes, ylim=(0, 130),
                 ylabel="Test accuracy (%)", title="CNN: selected class accuracies")
-    axes[1].legend(fontsize=8)
+    axes[2].legend(fontsize=10)
+    for axis in axes:
+        axis.tick_params(labelsize=11)
+        axis.xaxis.label.set_fontsize(11)
+        axis.yaxis.label.set_fontsize(11)
+        axis.title.set_fontsize(11)
     save_figure(figure, "attention.png")
 
 

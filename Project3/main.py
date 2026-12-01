@@ -251,6 +251,12 @@ def cmd_summarize(args):
     print(f"\nsummary saved to {out_dir}/")
 
 
+def parse_bool(value):
+    if value.lower() not in ("true", "false"):
+        raise argparse.ArgumentTypeError("expected True or False")
+    return value.lower() == "true"
+
+
 def main():
     # argparse 子命令结构：每个子命令一个 cmd_* 函数，set_defaults(func=...) 绑定
     parser = argparse.ArgumentParser(description=__doc__,
@@ -263,7 +269,8 @@ def main():
             p.add_argument("--model", default="baseline_cnn", choices=list(MODEL_REGISTRY))
         p.add_argument("--gpus", default="0", help="'0', '0,1' (via CUDA_VISIBLE_DEVICES) or 'all' for DataParallel")
         for k, v in DEFAULT_CONFIG.items():
-            p.add_argument(f"--{k}", type=type(v), default=None, help=f"default: {v}")
+            p.add_argument(f"--{k}", type=parse_bool if isinstance(v, bool) else type(v),
+                           default=None, help=f"default: {v}")
 
     p_train = sub.add_parser("train", help="train one model and evaluate it")
     add_common(p_train)

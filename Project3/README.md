@@ -1,10 +1,10 @@
 # 实验三：CIFAR-10图像分类模型的设计与实现
 
-使用 **PyTorch / torchvision** 完成CNN基线的训练、验证、测试与误差分析，并开展数据增强对照、CNN/VGG16-BN/ResNet18/MobileNetV2的随机初始化架构对比、两种轮数上限的ViT-Small从零训练、ImageNet预训练微调和SE通道注意力消融。通过Grad-CAM观察部分正确与错误预测的响应区域，最后将已有记录整理成报告。
+使用 **PyTorch / torchvision** 完成CNN基线的训练、验证、测试与误差分析，并开展数据增强对照、随机初始化架构对比、ImageNet预训练微调和SE通道注意力消融，并通过Grad-CAM观察部分正确与错误预测的响应区域。
 
-本次已有 **15组完整训练、1120条逐epoch记录、2组Grad-CAM可视化**；全部采用seed=42。其中表现最佳的模型是预训练ResNet50，最佳验证准确率为97.40%，对应测试准确率为97.44%。独立运行计数为3组增强、3组SE相关运行、2组VGG/MobileNet架构运行、2组ViT-Small及5组预训练微调；架构对比和SE对照复用CNN、ResNet18结果，不重复计数。
+本次已有 **15组完整训练、1120条逐epoch记录、2组Grad-CAM可视化**；全部采用seed=42。其中表现最佳的模型是预训练ResNet50，最佳验证准确率为97.40%，对应测试准确率为97.44%。
 
-## 1 文档与阅读入口
+## 1 实验文档
 
 | 文件               | 路径                                        | 用途                                                             |
 | ------------------ | ------------------------------------------- | ---------------------------------------------------------------- |
@@ -54,7 +54,7 @@ Project3/
 └── report/
     ├── report.md                    正式报告
     ├── report.pdf                   报告PDF
-    └── figures/                     4幅报告配图
+    └── figures/                     5幅报告配图
 ```
 
 `main.py`组织流程，`src/`实现计算，Shell脚本批量调度，报告工具读取已有结果。train会依次执行：加载数据→构建模型→保存配置→逐轮训练与验证→保存历史与曲线→载入验证最优权重→测试并保存图表。
@@ -72,7 +72,7 @@ python main.py train --help
 
 PyTorch和torchvision应相互兼容并与本机CUDA环境匹配，代码使用 `torch.amp.GradScaler("cuda")`等接口。
 
-当前训练器按CUDA + AMP路径使用。 设备选择函数会回退CPU，但训练分支无条件调用GradScaler；CPU或关闭AMP时scaler可能为None，故CPU训练尚不能视为完整支持。首次获取CIFAR-10或预训练权重需要联网。
+训练器支持CUDA + AMP，也支持CPU或关闭AMP时的全精度训练。首次获取CIFAR-10或预训练权重需要联网。
 
 ## 4 数据划分与训练配方
 
@@ -93,24 +93,22 @@ PyTorch和torchvision应相互兼容并与本机CUDA环境匹配，代码使用 
 
 RandomErasing概率0.25、面积比例0.02–0.20，在ToTensor与Normalize之后执行。验证/测试不做随机增强，224输入使用固定Resize。两种尺寸的standard不是相同的空间变换。
 
-### 4.2 优化与选择规则
+### 4.2 模型配置
 
-| 配置 | 随机初始化CNN类模型及SE | ViT-Small，100轮上限 | ViT-Small，300轮上限 | 预训练CNN，4组 | 预训练ViT-B/16 |
-| --- | --- | --- | --- | --- | --- |
-| 计划轮数上限 | 100 | 100 | 300 | 20 | 20 |
-| 实际训练轮数 | 100 | 87（早停） | 133（早停） | 20 | 20 |
-| 优化器 | SGD | AdamW | AdamW | SGD | AdamW |
-| 初始lr | 0.1 | 0.001 | 0.001 | 0.01 | 0.0003 |
-| weight decay | 0.0005 | 0.05 | 0.05 | 0.0001 | 0.05 |
-| momentum / Nesterov | 0.9 / 开启 | 不适用 | 不适用 | 0.9 / 开启 | 不适用 |
-| 标签平滑 | 0.1 | 0.1 | 0.1 | 0.1 | 0.1 |
-| 学习率调度 | 余弦退火 | 余弦退火 | 余弦退火 | 余弦退火 | 余弦退火 |
-| 早停patience | 20 | 20 | 30 | 10 | 10 |
-| CUDA AMP | 开启 | 开启 | 开启 | 开启 | 开启 |
+| 配置                | 随机初始化CNN类模型及SE | ViT-Small，100 / 300轮上限 | 预训练CNN，4组 | 预训练ViT-B/16 |
+| ------------------- | ----------------------- | -------------------------- | -------------- | -------------- |
+| 计划轮数上限        | 100                     | 100 / 300                  | 20             | 20             |
+| 实际训练轮数        | 100                     | 87 / 133（均早停）         | 20             | 20             |
+| 优化器              | SGD                     | AdamW                      | SGD            | AdamW          |
+| 初始lr              | 0.1                     | 0.001                      | 0.01           | 0.0003         |
+| weight decay        | 0.0005                  | 0.05                       | 0.0001         | 0.05           |
+| momentum / Nesterov | 0.9 / 开启              | 不适用                     | 0.9 / 开启     | 不适用         |
+| 标签平滑            | 0.1                     | 0.1                        | 0.1            | 0.1            |
+| 学习率调度          | 余弦退火                | 余弦退火                   | 余弦退火       | 余弦退火       |
+| 早停patience        | 20                      | 20 / 30                    | 10             | 10             |
+| CUDA AMP            | 开启                    | 开启                       | 开启           | 开启           |
 
-首列配置覆盖CNN基线的三种增强、CNN-SE、ResNet18、ResNet18-SE、VGG16-BN及MobileNetV2。ViT-Small不能沿用该列的SGD默认配方。两组ViT不仅轮数上限不同，余弦调度周期和早停patience也随之改变，不是只改变训练时长的单因素实验。
-
-验证准确率严格提高才更新 `best.pt`，结束后另存 `last.pt`；测试先重载best。15组中13组完成计划轮数，两组从零训练的ViT-Small分别在第87、133轮触发早停；学习率调度、标签平滑与早停未单独消融，不能声称各自带来多少独立收益。
+15组中13组完成计划轮数，两组从零训练的ViT-Small分别在第87、133轮触发早停。
 
 seed同时控制划分与训练随机性（固定seed不保证逐位一致），cuDNN未启用严格确定性设置。
 
@@ -118,55 +116,73 @@ seed同时控制划分与训练随机性（固定seed不保证逐位一致），
 
 CNN基线使用三个卷积块，每块为两次3×3 Conv-BatchNorm-ReLU，再接2×2最大池化与Dropout。通道依次64、128、256，空间尺寸32→16→8→4；分类头为Flatten→4096到512的线性层→BatchNorm-ReLU-Dropout→10类线性输出。三个块的Dropout依次0.2、0.3、0.4，分类头0.5，总参数约3.25M。训练交叉熵接收原始logits，测试预测再做softmax和argmax。
 
-| 架构              | 本项目的实现                                                                                                         |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------- |
-| CIFAR ResNet18    | 3×3、stride=1的stem，无初始最大池化；4个残差阶段各2个BasicBlock，全局平均池化后输出10类                             |
-| CIFAR VGG16-BN    | 按卷积/池化配置表构建，分类头使用全局池化与512维隐藏层；从零训练对照                                                 |
-| CIFAR MobileNetV2 | 使用torchvision结构，将首层stride改为1并替换10类分类头；从零训练对照                                                 |
-| ViT-Small | 32×32输入、4×4 patch（64个patch token，另加分类token）、256维嵌入、6层pre-LN编码器、8头注意力、MLP宽度1024、Dropout 0.1，约4.77M参数；自定义变体，不是预训练ViT-B/16 |
-| SE版本            | 全局平均池化→两层全连接→Sigmoid→逐通道缩放，隐藏宽度max(C/16, 8)；CNN在每块池化前加入，ResNet在残差分支相加前加入 |
-| 预训练模型        | 保留ImageNet骨干结构，替换对应分类头为10类；224输入，全参数微调                                                      |
+| 架构              | 本项目的实现                                                                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CIFAR ResNet18    | 3×3、stride=1的stem，无初始最大池化；4个残差阶段各2个BasicBlock，全局平均池化后输出10类                                                                               |
+| CIFAR VGG16-BN    | 按卷积/池化配置表构建，分类头使用全局池化与512维隐藏层；从零训练对照                                                                                                   |
+| CIFAR MobileNetV2 | 使用torchvision结构，将首层stride改为1并替换10类分类头；从零训练对照                                                                                                   |
+| ViT-Small         | 32×32输入、4×4 patch（64个patch token，另加分类token）、256维嵌入、6层pre-LN编码器、8头注意力、MLP宽度1024、Dropout 0.1，约4.77M参数；自定义变体，不是预训练ViT-B/16 |
+| SE版本            | 全局平均池化→两层全连接→Sigmoid→逐通道缩放，隐藏宽度max(C/16, 8)；CNN在每块池化前加入，ResNet在残差分支相加前加入                                                   |
+| 预训练模型        | 保留ImageNet骨干结构，替换对应分类头为10类；224输入，全参数微调                                                                                                        |
 
-## 5 已完成实验与主要结果
+## 5 实验主要结果
 
-| 分组       | 内容                                          | 独立训练数 | 结果入口                                                         |
-| ---------- | --------------------------------------------- | ---------: | ---------------------------------------------------------------- |
-| 数据增强   | 同一CNN的none/standard/strong                 |          3 | 增强组：`results/aug_comparison_20261118_131409/summary.md`    |
-| SE注意力   | CNN、ResNet18分别对比有无SE，复用standard CNN | 3（另复用1组） | 注意力组：`results/attn_comparison_20261130_022025/summary.md` |
-| CNN架构对比 | VGG16-BN、MobileNetV2从零训练，复用CNN与ResNet18 | 2（另复用2组） | 四架构汇总：`results/arch_comparison_final/summary.md` |
-| Transformer从零训练 | ViT-Small，100/300轮上限 | 2 | `results/scratch_vit_small_100ep_20261130/`、`results/scratch_vit_small_300ep_20261130/` |
-| 预训练微调 | ResNet18/50、MobileNetV2、VGG16-BN、ViT-B/16  |          5 | 预训练组：`results/pt_comparison_20261118_131133/summary.md`   |
-| Grad-CAM   | standard CNN、预训练ResNet50各6张正确+6张错误 |          0 | 完整图与记录索引：`results/results.md`                         |
+<table>
+  <thead>
+    <tr><th colspan="2">分组</th><th>内容</th><th>独立训练数</th><th>结果入口</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2">数据增强</td><td>同一CNN的none/standard/strong</td><td>3</td>
+      <td>增强组：<code>results/aug_comparison_20261118_131409/summary.md</code></td>
+    </tr>
+    <tr>
+      <td colspan="2">SE注意力</td><td>CNN、ResNet18分别对比有无SE，复用standard CNN</td><td>3（另复用1组）</td>
+      <td>注意力组：<code>results/attn_comparison_20261130_022025/summary.md</code></td>
+    </tr>
+    <tr>
+      <td rowspan="2">随机初始化架构对比</td><td>CNN架构对比</td>
+      <td>VGG16-BN、MobileNetV2从零训练，复用CNN与ResNet18</td><td>2（另复用2组）</td>
+      <td>四架构汇总：<code>results/arch_comparison_final/summary.md</code></td>
+    </tr>
+    <tr>
+      <td>Transformer从零训练</td><td>ViT-Small，100/300轮上限</td><td>2</td>
+      <td><code>results/scratch_vit_small_100ep_20261130/</code>、<code>results/scratch_vit_small_300ep_20261130/</code></td>
+    </tr>
+    <tr>
+      <td colspan="2">预训练微调</td><td>ResNet18/50、MobileNetV2、VGG16-BN、ViT-B/16</td><td>5</td>
+      <td>预训练组：<code>results/pt_comparison_20261118_131133/summary.md</code></td>
+    </tr>
+    <tr>
+      <td colspan="2">Grad-CAM</td><td>standard CNN、预训练ResNet50各6张正确+6张错误</td><td>0</td>
+      <td>完整图与记录索引：<code>results/results.md</code></td>
+    </tr>
+  </tbody>
+</table>
 
-| 模型/配置               |   最佳验证准确率 |       测试准确率 |
-| ----------------------- | ---------------: | ---------------: |
-| CNN基线，无增强         |           92.24% |           91.57% |
-| CNN基线，标准增强       |           93.56% |           93.15% |
-| CNN基线，强增强         |           93.70% |           93.19% |
-| CNN基线 + SE，标准增强  |           93.52% |           92.96% |
-| ResNet18，从零训练      |           95.02% |           94.63% |
-| ResNet18 + SE，从零训练 |           95.30% |           94.96% |
-| VGG16-BN，从零训练 | 93.70% | 93.48% |
-| MobileNetV2，从零训练 | 91.38% | 90.42% |
-| ViT-Small，从零训练，100轮上限 | 76.52% | 75.68% |
-| ViT-Small，从零训练，300轮上限 | 77.38% | 75.86% |
-| 预训练MobileNetV2       |           95.88% |           95.49% |
-| 预训练ResNet18          |           96.80% |           96.09% |
-| 预训练ResNet50          | **97.40%** | **97.44%** |
-| 预训练VGG16-BN          |           96.26% |           95.47% |
-| 预训练ViT-B/16          |           97.08% |           96.99% |
+| 模型/配置                      |   最佳验证准确率 |       测试准确率 |
+| ------------------------------ | ---------------: | ---------------: |
+| CNN基线，无增强                |           92.24% |           91.57% |
+| CNN基线，标准增强              |           93.56% |           93.15% |
+| CNN基线，强增强                |           93.70% |           93.19% |
+| CNN基线 + SE，标准增强         |           93.52% |           92.96% |
+| ResNet18，从零训练             |           95.02% |           94.63% |
+| ResNet18 + SE，从零训练        |           95.30% |           94.96% |
+| VGG16-BN，从零训练             |           93.70% |           93.48% |
+| MobileNetV2，从零训练          |           91.38% |           90.42% |
+| ViT-Small，从零训练，100轮上限 |           76.52% |           75.68% |
+| ViT-Small，从零训练，300轮上限 |           77.38% |           75.86% |
+| 预训练MobileNetV2              |           95.88% |           95.49% |
+| 预训练ResNet18                 |           96.80% |           96.09% |
+| 预训练ResNet50                 | **97.40%** | **97.44%** |
+| 预训练VGG16-BN                 |           96.26% |           95.47% |
+| 预训练ViT-B/16                 |           97.08% |           96.99% |
 
-标准增强比无增强提高1.58个百分点，强增强再提高0.04个百分点。CNN加SE下降0.19个百分点，ResNet18加SE提高0.33个百分点。猫狗仍是主要混淆方向。
+标准增强比无增强提高1.58个百分点，强增强再提高0.04个百分点。CNN加SE下降0.19个百分点，ResNet18加SE提高0.33个百分点。猫狗是主要混淆方向。
 
-四种随机初始化卷积架构中，ResNet18为94.63%、VGG16-BN为93.48%、CNN基线为93.15%、MobileNetV2为90.42%。ViT-Small两组分别在第87/133轮早停，最佳轮次67/103，测试75.68%/75.86%；较大轮数上限下提高0.18个百分点，但不足以单独证明数据量是主要瓶颈。
-
-预训练/从零训练的比较同时改变输入尺寸、stem、增强与配方；ViT与CNN优化器也不同，不能把差距全部归因于预训练或单独的架构。
-
-## 6 单次运行与命令行接口
+## 6 运行与命令行接口
 
 ### 6.1 训练
-
-以下会实际占用GPU。训练器不会自动阻止覆盖旧文件。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python main.py train \
@@ -184,15 +200,9 @@ CUDA_VISIBLE_DEVICES=0 python main.py train \
     --output results/manual_vit_b16_pt_new
 ```
 
-从零训练配置可逐模型执行，注意下面两种ViT设置均可能提前停止：
+VGG16-BN、MobileNetV2及ViT-Small的从零训练命令：
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 python main.py train \
-    --model resnet18 --img_size 32 --aug standard --epochs 100 \
-    --batch_size 128 --optimizer sgd --lr 0.1 --weight_decay 5e-4 \
-    --early_stop_patience 20 --seed 42 --num_workers 8 \
-    --output results/manual_resnet18_scratch_new
-
 CUDA_VISIBLE_DEVICES=0 python main.py train \
     --model vgg16 --img_size 32 --aug standard --epochs 100 \
     --batch_size 128 --optimizer sgd --lr 0.1 --weight_decay 5e-4 \
@@ -247,15 +257,15 @@ CUDA_VISIBLE_DEVICES=0 python main.py gradcam \
 | `summarize` | 否           | `--runs`、`--output`                 |
 | `gradcam`   | 否，计算梯度 | 模型、checkpoint、样本数、输出目录       |
 
-主要训练参数为 `epochs`、`batch_size`、`lr`、`weight_decay`、`optimizer`、`aug`、`img_size`、`val_ratio`、`seed`、`num_workers`、`label_smoothing`、`early_stop_patience`，完整参数以help为准。布尔参数按 `type=bool`解析。
+主要训练参数为 `epochs`、`batch_size`、`lr`、`weight_decay`、`optimizer`、`aug`、`img_size`、`val_ratio`、`seed`、`num_workers`、`label_smoothing`、`early_stop_patience`，完整参数以help为准。布尔参数接受 `True` / `False`，不区分大小写。
 
-### 6.3 模型与GPU约定
+### 6.3 GPU规则
 
-注册模型共12个：`baseline_cnn`、`resnet18`、`vgg16`、`mobilenet_v2`、`vit_small`、`baseline_cnn_se`、`resnet18_se`、`resnet18_pt`、`resnet50_pt`、`vgg16_pt`、`mobilenet_v2_pt`、`vit_b16_pt`。`vgg16_pt`实际构建VGG16-BN；`vit_small`为面向32×32输入的自定义小型ViT；预训练微调更新全部参数，没有冻结骨干。
+共12个模型：`baseline_cnn`、`resnet18`、`vgg16`、`mobilenet_v2`、`vit_small`、`baseline_cnn_se`、`resnet18_se`、`resnet18_pt`、`resnet50_pt`、`vgg16_pt`、`mobilenet_v2_pt`、`vit_b16_pt`。`vgg16_pt`实际构建VGG16-BN；`vit_small`为面向32×32输入的自定义小型ViT；预训练微调更新全部参数，没有冻结骨干。
 
 单卡通过 `CUDA_VISIBLE_DEVICES`选择设备，`--gpus 0`本身不会屏蔽物理GPU。多卡示例为 `CUDA_VISIBLE_DEVICES=0,1 python main.py train --model baseline_cnn --gpus all`，启用DataParallel而不是DDP；checkpoint原样保存state_dict，跨单卡/多卡加载可能需处理 `module.`前缀。
 
-## 7 分组实验复现
+## 7 分组实验脚本
 
 | 脚本                           | 调度与注意事项                                          |
 | ------------------------------ | ------------------------------------------------------- |
@@ -263,7 +273,7 @@ CUDA_VISIBLE_DEVICES=0 python main.py gradcam \
 | `run_attention.sh`           | ResNet18、CNN-SE、ResNet18-SE并行，复用历史standard CNN |
 | `run_pretrained_finetune.sh` | 5模型并行，ViT单独采用AdamW                             |
 | `run_arch_comparison.sh`     | compare依次训练4种从零架构                              |
-| `run_gradcam.sh`             | 读取2个固定历史best.pt，并行出图                        |
+| `run_gradcam.sh`             | 读取2个固定历史best.pt并行出图                          |
 
 ```bash
 bash experiments/run_aug_comparison.sh
@@ -274,8 +284,6 @@ bash experiments/run_gradcam.sh
 ```
 
 脚本中的GPU编号（`GPUS=(...)`数组）按本机8卡环境设置，在其他机器上运行前需按实际设备修改。
-
-`run_arch_comparison.sh`只包含CNN、ResNet18、VGG16与MobileNetV2，不包含ViT-Small；两组ViT需使用第6.1节的独立命令。`arch_comparison_final`是汇总4个已有运行的结果，并非额外训练4次。默认`compare`不指定`--models`会遍历整个注册表，不宜用统一的32输入、SGD默认配置无意运行预训练模型和ViT。
 
 ## 8 产物与评估
 
@@ -293,17 +301,3 @@ bash experiments/run_gradcam.sh
 混淆矩阵行是真实类别、列是预测类别；每类准确率按该行正确数/样本数计算，等价于该类召回率。测试集类均衡，因此总体准确率等于每类正确比例的均值。
 
 lr在scheduler.step之后记录。训练指标在增强与train模式下累计，验证在固定预处理与eval模式下累计。loss包含标签平滑，取epoch均值绘图而不是单个batch。
-
-## 9 报告复现与实验边界
-
-```bash
-python -m pip install -r experiments/requirements-report.txt
-python experiments/build_report_figures.py
-python experiments/export_report.py
-```
-
-配图读取已有运行的history、eval与Grad-CAM PNG，不训练模型；导出读取`report/report.md`并写出`report/report.pdf`。图3展示CNN、随机初始化ResNet18与预训练ResNet50三个模型，不能代表15组全部类别结果，完整逐类表见`results/results.md`第6节。
-
-15组均为单seed，未获得重复实验方差或显著性检验；没有改变训练样本数量的消融，因此不能将ViT结果直接归因于数据量。没有统一效率测量，不将参数量或轮数当作实际速度。Grad-CAM每模型选6张正确与6张错误的最高置信度样本，不是随机抽样或同样本配对，不能当作因果验证；当前实现针对Conv2d，不直接支持ViT。
-
-每组均保留配置、CSV/JSON历史、best/last、测试JSON和三类图像，完整索引见结果汇总。失败日志不作为有效实验结果，不计入15组。checkpoint仅保存模型、epoch、val_acc和配置，没有优化器/调度器/GradScaler状态，当前CLI不支持精确断点续训；仅加载可信来源的checkpoint。未提供独立自动测试套件，文件与数值核查不等于模型测试全部通过。

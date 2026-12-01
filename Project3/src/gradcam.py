@@ -49,7 +49,7 @@ class GradCAM:
         self.model.zero_grad()
         logits[0, class_idx].backward()
 
-        # 224输入得到7*7的热力图（经过池化、卷积等得到），32输入得到4*4
+        # 本实验ResNet50的224输入对应7×7响应，CNN的32输入对应8×8响应
         weights = self.gradients.mean(dim=(2, 3), keepdim=True)     # (1,C,1,1)
         cam = torch.relu((weights * self.activations).sum(1))       # (1,h,w)
         cam = F.interpolate(cam.unsqueeze(1), size=x.shape[-2:],

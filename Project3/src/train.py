@@ -29,9 +29,13 @@ def run_epoch(model, loader, criterion, device, optimizer=None, scaler=None):
             if training:
                 # set_to_none=True 比清成 0 更省内存
                 optimizer.zero_grad(set_to_none=True)
-                scaler.scale(loss).backward()  # 把loss放大再反转
-                scaler.step(optimizer)  # 还原再更新参数
-                scaler.update()  # 动态调整，如果本次没有溢出下次倍数调大；反之调小。还有溢出保护，如果还原梯度时发现有inf或NaN，说明这批数值出了问题，那么scaler会自动跳过这次参数更新，把下一轮放大倍数调小后重试
+                if scaler is None:
+                    loss.backward()
+                    optimizer.step()
+                else:
+                    scaler.scale(loss).backward()  # 缩放loss后反向传播
+                    scaler.step(optimizer)  # 还原梯度并更新参数；溢出时跳过本次更新
+                    scaler.update()  # 更新缩放倍数，不重试当前批次
 
             acc = (logits.argmax(1) == targets).float().mean().item()
             loss_meter.update(loss.item(), images.size(0))
@@ -65,7 +69,7 @@ def train_model(model, loaders, cfg: dict, out_dir: str):
 
     logger = HistoryLogger(out_dir)
     best_val_acc, best_epoch, epochs_no_improve = 0.0, -1, 0
-    patience = cfg.get("early_stop_patience", 20)  # 早停 连续20步没有进步就提前结束训练
+    patience = cfg.get("early_stop_patience", 20)  # 连续patience个epoch验证准确率未提高时早停
 
     for epoch in range(1, cfg["epochs"] + 1):
         t0 = time.time()

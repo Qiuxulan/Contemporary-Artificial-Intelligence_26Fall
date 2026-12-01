@@ -12,8 +12,8 @@ import torch.nn as nn
 class SEBlock(nn.Module):
     """Channel attention: learns a 0-1 importance weight per channel.
 
-    The block has a squeeze-then-excite bottleneck MLP whose parameters are
-    only 2*C^2/reduction, so it adds negligible cost to the backbone.
+    The bottleneck MLP has 2*C*hidden + hidden + C parameters, including
+    biases, where hidden = max(C // reduction, 8).
     """
 
     def __init__(self, channels: int, reduction: int = 16):
@@ -31,5 +31,5 @@ class SEBlock(nn.Module):
     def forward(self, x):
         # Squeeze：对 H、W 做全局平均，C×H×W 特征图 -> C 个数（每通道的总体响应强度）
         scale = self.fc(x.mean(dim=(2, 3)))
-        # Excitation：C 个权重逐通道乘回原特征图（广播到 H×W），重要通道放大、次要通道压低
+        # Excitation：C 个权重逐通道乘回原特征图（广播到 H×W），衰减或接近保留通道响应
         return x * scale.view(x.size(0), -1, 1, 1)
