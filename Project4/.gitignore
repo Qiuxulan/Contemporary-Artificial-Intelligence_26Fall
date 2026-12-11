@@ -1,0 +1,15 @@
+.venv/
+data/
+artifacts/
+logs/
+results/runs/*/best.pt
+results/runs/*/last.pt
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+.venv312/
+
+# Large model bundles are distributed as GitHub Release assets.
+Project4_models_27runs.zip
+Project4_models_27runs.zip.part*

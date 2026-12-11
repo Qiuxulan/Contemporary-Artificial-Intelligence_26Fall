@@ -1,0 +1,18 @@
+[
+  {
+    "name": "gru_base_s42",
+    "training_step_loss": 8.692303657531738,
+    "gradient_norm": 0.5767184495925903,
+    "validation_nll": 8.507988993326823,
+    "predictions": 8,
+    "purpose": "CPU pipeline preflight, 1 training step on 8 samples; not an experiment result"
+  },
+  {
+    "name": "tf_base_s42",
+    "training_step_loss": 8.711233139038086,
+    "gradient_norm": 3.179110050201416,
+    "validation_nll": 8.069929504394532,
+    "predictions": 8,
+    "purpose": "CPU pipeline preflight, 1 training step on 8 samples; not an experiment result"
+  }
+]

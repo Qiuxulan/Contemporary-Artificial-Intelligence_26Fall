@@ -1,0 +1,58 @@
+{
+  "kind": "bpe",
+  "vocab_sizes": [
+    8000,
+    8000
+  ],
+  "fit_split": "train",
+  "splits": {
+    "train": {
+      "de": {
+        "tokens": 418943,
+        "unk_tokens": 0,
+        "mean_length": 14.446310344827586,
+        "max_length": 52,
+        "p95_length": 24
+      },
+      "en": {
+        "tokens": 407449,
+        "unk_tokens": 0,
+        "mean_length": 14.049965517241379,
+        "max_length": 49,
+        "p95_length": 23
+      }
+    },
+    "validation": {
+      "de": {
+        "tokens": 15156,
+        "unk_tokens": 0,
+        "mean_length": 14.946745562130177,
+        "max_length": 45,
+        "p95_length": 25
+      },
+      "en": {
+        "tokens": 14438,
+        "unk_tokens": 0,
+        "mean_length": 14.238658777120316,
+        "max_length": 43,
+        "p95_length": 22
+      }
+    },
+    "test": {
+      "de": {
+        "tokens": 14008,
+        "unk_tokens": 0,
+        "mean_length": 14.008,
+        "max_length": 38,
+        "p95_length": 23
+      },
+      "en": {
+        "tokens": 13998,
+        "unk_tokens": 0,
+        "mean_length": 13.998,
+        "max_length": 33,
+        "p95_length": 23
+      }
+    }
+  }
+}

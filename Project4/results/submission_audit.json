@@ -1,0 +1,14 @@
+{
+  "zip": "/mnt/afs/Contemporary-Artificial-Intelligence_26Fall/Project4/学号_姓名_Seq2Seq.zip",
+  "files": 281,
+  "bytes": 1158451,
+  "pages": 8,
+  "root_entries": [
+    "code/",
+    "report.pdf",
+    "README.md",
+    "requirements.txt"
+  ],
+  "datasets_excluded": true,
+  "weights_excluded": true
+}

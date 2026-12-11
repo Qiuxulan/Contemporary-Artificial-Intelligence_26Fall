@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-05T18:39:10.484308+00:00",
+  "extracted_train_cli_passed": true,
+  "extracted_evaluate_cli_passed": true,
+  "extracted_model_preflight_passed": true,
+  "core_sources_identical_to_workspace": true,
+  "archive_report_identical_to_final_pdf": true,
+  "report_pdf_sha256": "e19c126e617b12101d6695fccec094fe9e4ba2571c3d9dc22af6cb7df4e539b2"
+}

@@ -1,0 +1,230 @@
+{
+  "checks": {
+    "official_split_sizes_and_checksums": true,
+    "all_planned_training_and_test_modes": true,
+    "all_checkpoints_match_validation_selection": true,
+    "lexical_metrics_recomputed_from_every_prediction": true,
+    "required_bertscore_and_sentence_means": true,
+    "baseline_parameters_within_one_percent": true,
+    "preamble_identical": true,
+    "heading_names_and_order_identical": true,
+    "cover_structure_preserved": true,
+    "body_format_overrides_absent": true,
+    "actual_pdf_at_most_8_pages": true,
+    "overleaf_compiles_without_errors_or_undefined_references": true,
+    "overleaf_remote_source_matches_final_local_source": true,
+    "all_figures_and_full_results_present": true
+  },
+  "all_checks_passed": true,
+  "actual_pdf_pages": 8,
+  "runs": {
+    "gru_base_s42": {
+      "epochs": 40,
+      "best_epoch": 37,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_base_s42": {
+      "epochs": 36,
+      "best_epoch": 26,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_base_s43": {
+      "epochs": 40,
+      "best_epoch": 36,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_base_s43": {
+      "epochs": 40,
+      "best_epoch": 40,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_base_s44": {
+      "epochs": 40,
+      "best_epoch": 33,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_base_s44": {
+      "epochs": 36,
+      "best_epoch": 26,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_additive_s42": {
+      "epochs": 28,
+      "best_epoch": 18,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_additive_s43": {
+      "epochs": 40,
+      "best_epoch": 30,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_additive_s44": {
+      "epochs": 40,
+      "best_epoch": 32,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_wide_fixed_s42": {
+      "epochs": 40,
+      "best_epoch": 35,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "gru_additive_ls_s42": {
+      "epochs": 40,
+      "best_epoch": 37,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "lstm_fixed_s42": {
+      "epochs": 40,
+      "best_epoch": 36,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "gru_general_s42": {
+      "epochs": 40,
+      "best_epoch": 38,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "bigru_additive_s42": {
+      "epochs": 30,
+      "best_epoch": 20,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_custom_post_s42": {
+      "epochs": 40,
+      "best_epoch": 33,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "tf_custom_pre_s42": {
+      "epochs": 36,
+      "best_epoch": 26,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "tf_pre_ls_s42": {
+      "epochs": 40,
+      "best_epoch": 35,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_pre_ls_s43": {
+      "epochs": 40,
+      "best_epoch": 37,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_pre_ls_s44": {
+      "epochs": 28,
+      "best_epoch": 18,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_bpe_s42": {
+      "epochs": 40,
+      "best_epoch": 38,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_bpe_s43": {
+      "epochs": 40,
+      "best_epoch": 32,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "tf_bpe_s44": {
+      "epochs": 40,
+      "best_epoch": 35,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    },
+    "gru_lr_low_s42": {
+      "epochs": 40,
+      "best_epoch": 40,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "gru_lr_high_s42": {
+      "epochs": 40,
+      "best_epoch": 39,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "tf_lr_low_s42": {
+      "epochs": 40,
+      "best_epoch": 33,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "tf_lr_high_s42": {
+      "epochs": 28,
+      "best_epoch": 18,
+      "modes": [
+        "greedy"
+      ]
+    },
+    "tf_large_bpe_s42": {
+      "epochs": 34,
+      "best_epoch": 24,
+      "modes": [
+        "greedy",
+        "beam_selected"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[
+ {"id":"bahdanau2015","title":"Neural Machine Translation by Jointly Learning to Align and Translate","authors":"Bahdanau, Cho, Bengio","year":2015,"url":"https://arxiv.org/abs/1409.0473","use":"Additive attention; contrast fixed-vector bottleneck with token-dependent source context."},
+ {"id":"luong2015","title":"Effective Approaches to Attention-based Neural Machine Translation","authors":"Luong, Pham, Manning","year":2015,"url":"https://aclanthology.org/D15-1166/","use":"Multiplicative general attention variant, compare against additive attention in the same decoder."},
+ {"id":"vaswani2017","title":"Attention Is All You Need","authors":"Vaswani et al.","year":2017,"url":"https://arxiv.org/abs/1706.03762","use":"Handwritten encoder-decoder Transformer, sinusoidal PE, scaled multihead attention, FFN, residuals, LN, label smoothing."},
+ {"id":"sennrich2016","title":"Neural Machine Translation of Rare Words with Subword Units","authors":"Sennrich, Haddow, Birch","year":2016,"url":"https://aclanthology.org/P16-1162/","use":"Train-only subword vocabulary to study rare words; byte-level BPE here is an implementation variant."},
+ {"id":"xiong2020","title":"On Layer Normalization in the Transformer Architecture","authors":"Xiong et al.","year":2020,"url":"https://arxiv.org/abs/2002.04745","use":"Controlled pre-LN versus post-LN comparison and gradient norm diagnostics."}
+]

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "PASS causal/padding/trainability/generation {'model': 'rnn', 'cell': 'gru', 'attention': 'none', 'bidirectional': False, 'embedding': 16, 'hidden': 24, 'layers': 2, 'dropout': 0.0}",
+    "PASS causal/padding/trainability/generation {'model': 'rnn', 'cell': 'lstm', 'attention': 'none', 'bidirectional': False, 'embedding': 16, 'hidden': 24, 'layers': 2, 'dropout': 0.0}",
+    "PASS causal/padding/trainability/generation {'model': 'rnn', 'cell': 'gru', 'attention': 'additive', 'bidirectional': False, 'embedding': 16, 'hidden': 24, 'layers': 2, 'dropout': 0.0}",
+    "PASS causal/padding/trainability/generation {'model': 'rnn', 'cell': 'gru', 'attention': 'general', 'bidirectional': False, 'embedding': 16, 'hidden': 24, 'layers': 2, 'dropout': 0.0}",
+    "PASS causal/padding/trainability/generation {'model': 'rnn', 'cell': 'gru', 'attention': 'additive', 'bidirectional': True, 'embedding': 16, 'hidden': 24, 'layers': 2, 'dropout': 0.0}",
+    "PASS causal/padding/trainability/generation {'model': 'transformer', 'dim': 16, 'heads': 2, 'ff': 32, 'layers': 2, 'dropout': 0.0, 'implementation': 'torch', 'pre_ln': False}",
+    "PASS causal/padding/trainability/generation {'model': 'transformer', 'dim': 16, 'heads': 2, 'ff': 32, 'layers': 2, 'dropout': 0.0, 'implementation': 'torch', 'pre_ln': True}",
+    "PASS causal/padding/trainability/generation {'model': 'transformer', 'dim': 16, 'heads': 2, 'ff': 32, 'layers': 2, 'dropout': 0.0, 'implementation': 'custom', 'pre_ln': False}",
+    "PASS causal/padding/trainability/generation {'model': 'transformer', 'dim': 16, 'heads': 2, 'ff': 32, 'layers': 2, 'dropout': 0.0, 'implementation': 'custom', 'pre_ln': True}",
+    "PASS stock/custom same-weight numerical parity, pre_ln= False",
+    "PASS stock/custom same-weight numerical parity, pre_ln= True"
+  ],
+  "gpu_used": false
+}

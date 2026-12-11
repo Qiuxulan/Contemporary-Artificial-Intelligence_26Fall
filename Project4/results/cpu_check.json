@@ -1,0 +1,223 @@
+{
+  "note": "Single-sentence generation and forward/backward smoke check, not a full CPU training benchmark.",
+  "cuda_available": false,
+  "torch": "2.12.0+cu132",
+  "runs": [
+    {
+      "run": "gru_base_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.5980544239282608
+    },
+    {
+      "run": "tf_base_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.4127484876662493
+    },
+    {
+      "run": "gru_base_s43",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.10419195704162121
+    },
+    {
+      "run": "tf_base_s43",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1697152517735958
+    },
+    {
+      "run": "gru_base_s44",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.09996690228581429
+    },
+    {
+      "run": "tf_base_s44",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.23271514847874641
+    },
+    {
+      "run": "gru_additive_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man is walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1606598235666752
+    },
+    {
+      "run": "gru_additive_s43",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.14594602398574352
+    },
+    {
+      "run": "gru_additive_s44",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.15239750780165195
+    },
+    {
+      "run": "gru_wide_fixed_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.12563487701117992
+    },
+    {
+      "run": "gru_additive_ls_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.15544778294861317
+    },
+    {
+      "run": "lstm_fixed_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1653475984930992
+    },
+    {
+      "run": "gru_general_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1473159808665514
+    },
+    {
+      "run": "bigru_additive_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.2579593565315008
+    },
+    {
+      "run": "tf_custom_post_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.17745167389512062
+    },
+    {
+      "run": "tf_custom_pre_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.17227452248334885
+    },
+    {
+      "run": "tf_pre_ls_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man is walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1736457198858261
+    },
+    {
+      "run": "tf_pre_ls_s43",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1664706151932478
+    },
+    {
+      "run": "tf_pre_ls_s44",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man is walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.1675824038684368
+    },
+    {
+      "run": "tf_bpe_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.3186925146728754
+    },
+    {
+      "run": "tf_bpe_s43",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.20124837197363377
+    },
+    {
+      "run": "tf_bpe_s44",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.20230123959481716
+    },
+    {
+      "run": "gru_lr_low_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.10000083595514297
+    },
+    {
+      "run": "gru_lr_high_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.09496540576219559
+    },
+    {
+      "run": "tf_lr_low_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.16893169656395912
+    },
+    {
+      "run": "tf_lr_high_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.16871299967169762
+    },
+    {
+      "run": "tf_large_bpe_s42",
+      "device": "cpu",
+      "strict_load": true,
+      "generation": "a man walking on the street.",
+      "finite_forward_backward": true,
+      "smoke_test_seconds": 0.6425820328295231
+    }
+  ]
+}

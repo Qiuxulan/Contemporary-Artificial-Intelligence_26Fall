@@ -1,0 +1,500 @@
+{
+  "bin_results": {
+    "gru_base_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 25.105577123093852,
+        "rougeL": 55.76780188969486,
+        "bertscore_f1": 0.778347748202701
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 22.596439953294038,
+        "rougeL": 52.266188185083564,
+        "bertscore_f1": 0.7587499562521268
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 19.808879409078894,
+        "rougeL": 45.72593001038139,
+        "bertscore_f1": 0.7158662153564337
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 12.621603504124794,
+        "rougeL": 35.60341505587857,
+        "bertscore_f1": 0.6456024792136216
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 26.1341562343609,
+        "rougeL": 56.121032382073274,
+        "bertscore_f1": 0.7952849211844992
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 18.033841211589984,
+        "rougeL": 47.02206041872061,
+        "bertscore_f1": 0.7042203168624004
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 10.565641421545669,
+        "rougeL": 36.99056981225078,
+        "bertscore_f1": 0.6158229745505901
+      }
+    },
+    "gru_wide_fixed_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 26.05874582224499,
+        "rougeL": 55.646749831275855,
+        "bertscore_f1": 0.7779031213494932
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 23.38908507394027,
+        "rougeL": 53.036381566013844,
+        "bertscore_f1": 0.7643772860829072
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 19.131418105874353,
+        "rougeL": 46.89528540987202,
+        "bertscore_f1": 0.7183775251148311
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 12.403839626504109,
+        "rougeL": 36.677757931133584,
+        "bertscore_f1": 0.6439142350743456
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 26.68280760049586,
+        "rougeL": 56.64182571180749,
+        "bertscore_f1": 0.7946527258331653
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 18.17464120884805,
+        "rougeL": 47.21234216423104,
+        "bertscore_f1": 0.7118861750651725
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 9.988847210949391,
+        "rougeL": 38.005243999083255,
+        "bertscore_f1": 0.6268920563579945
+      }
+    },
+    "gru_additive_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 34.3291636467057,
+        "rougeL": 63.90376195642287,
+        "bertscore_f1": 0.8093676980706846
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 33.7243701968312,
+        "rougeL": 62.84806971563878,
+        "bertscore_f1": 0.8041640364515256
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 31.581323282558095,
+        "rougeL": 60.04664998554985,
+        "bertscore_f1": 0.7714522767612952
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 20.05497067346934,
+        "rougeL": 48.09854732740067,
+        "bertscore_f1": 0.6949133247863956
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 39.07945385098514,
+        "rougeL": 67.33508376921806,
+        "bertscore_f1": 0.8483978783015422
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 25.436427105129113,
+        "rougeL": 55.24473836213551,
+        "bertscore_f1": 0.7256126554587142
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 14.933723546491727,
+        "rougeL": 45.07931693151549,
+        "bertscore_f1": 0.6251636479008064
+      }
+    },
+    "tf_base_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 41.61241821060119,
+        "rougeL": 69.08899242371801,
+        "bertscore_f1": 0.8626643021400989
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 39.822772409359104,
+        "rougeL": 68.00489583307672,
+        "bertscore_f1": 0.8586913633512511
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 40.337347816690375,
+        "rougeL": 65.62780531486698,
+        "bertscore_f1": 0.8321890080248127
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 29.140330090882532,
+        "rougeL": 56.2154144597847,
+        "bertscore_f1": 0.7490581201344002
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 45.870925274664614,
+        "rougeL": 73.04685250793085,
+        "bertscore_f1": 0.899339322170588
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 32.23980743268881,
+        "rougeL": 60.40275890461038,
+        "bertscore_f1": 0.7854335560157836
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 19.9734560885618,
+        "rougeL": 48.24480485714527,
+        "bertscore_f1": 0.6946279198935862
+      }
+    },
+    "tf_pre_ls_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 39.095512665549755,
+        "rougeL": 68.53600660114313,
+        "bertscore_f1": 0.855649629978449
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 40.0403633278239,
+        "rougeL": 68.25179048850636,
+        "bertscore_f1": 0.855576140559743
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 40.17346236082899,
+        "rougeL": 66.64657518654535,
+        "bertscore_f1": 0.8281188902964118
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 27.35212814051357,
+        "rougeL": 54.89550975791706,
+        "bertscore_f1": 0.7491322028927687
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 45.10002063527359,
+        "rougeL": 72.69297879245097,
+        "bertscore_f1": 0.8964068922228364
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 31.762999010901304,
+        "rougeL": 60.64345222383528,
+        "bertscore_f1": 0.778444659332984
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 20.178647841651888,
+        "rougeL": 49.79730463650604,
+        "bertscore_f1": 0.6838424801826477
+      }
+    },
+    "tf_bpe_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 44.050789695811616,
+        "rougeL": 71.11985649456426,
+        "bertscore_f1": 0.8818028368037053
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 40.70239710072147,
+        "rougeL": 67.97076555362078,
+        "bertscore_f1": 0.8651838016344057
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 42.16142047360815,
+        "rougeL": 66.96509573911338,
+        "bertscore_f1": 0.8438439801449084
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 28.77421900419199,
+        "rougeL": 56.00073563641443,
+        "bertscore_f1": 0.7704594237048451
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 46.648525665251604,
+        "rougeL": 73.18945166742448,
+        "bertscore_f1": 0.9002787544191064
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 35.87899224588239,
+        "rougeL": 62.91736167154952,
+        "bertscore_f1": 0.8222805398254998
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 20.210586977809783,
+        "rougeL": 50.805494211259294,
+        "bertscore_f1": 0.7267634326152588
+      }
+    },
+    "tf_large_bpe_s42": {
+      "length_1_10": {
+        "n": 397,
+        "bleu4": 44.20869206818348,
+        "rougeL": 71.14791214400766,
+        "bertscore_f1": 0.8777423666166119
+      },
+      "length_11_15": {
+        "n": 431,
+        "bleu4": 40.92297647460594,
+        "rougeL": 68.19302507155814,
+        "bertscore_f1": 0.8645047044809346
+      },
+      "length_16_20": {
+        "n": 131,
+        "bleu4": 41.64281361368083,
+        "rougeL": 66.2029532222969,
+        "bertscore_f1": 0.8406278436420528
+      },
+      "length_21_plus": {
+        "n": 41,
+        "bleu4": 29.61917246946885,
+        "rougeL": 55.83081397024836,
+        "bertscore_f1": 0.7648789344764337
+      },
+      "src_oov_0": {
+        "n": 658,
+        "bleu4": 46.47816683404216,
+        "rougeL": 73.2504712518916,
+        "bertscore_f1": 0.8958066340456617
+      },
+      "src_oov_1": {
+        "n": 253,
+        "bleu4": 36.373499078106676,
+        "rougeL": 63.133065049715995,
+        "bertscore_f1": 0.8236475886092356
+      },
+      "src_oov_2_plus": {
+        "n": 89,
+        "bleu4": 21.41793262309212,
+        "rougeL": 49.742580118998404,
+        "bertscore_f1": 0.7272351223431276
+      }
+    }
+  },
+  "examples": [
+    {
+      "index": 0,
+      "source": "Ein Mann mit einem orangefarbenen Hut, der etwas anstarrt.",
+      "reference": "a man in an orange hat starring at something.",
+      "source_word_length": 11,
+      "source_oov_count": 1,
+      "outputs": {
+        "gru_base_s42": {
+          "prediction": "a man in an orange vest is using a hammer.",
+          "bertscore_f1": 0.7759262919425964
+        },
+        "gru_wide_fixed_s42": {
+          "prediction": "a man in a hat is using a hammer to cut.",
+          "bertscore_f1": 0.7493665814399719
+        },
+        "gru_additive_s42": {
+          "prediction": "a man in an orange hat is cooking something.",
+          "bertscore_f1": 0.8620223999023438
+        },
+        "tf_base_s42": {
+          "prediction": "a man in an orange hat <unk> something.",
+          "bertscore_f1": 0.7822304964065552
+        },
+        "tf_pre_ls_s42": {
+          "prediction": "a man in an orange hat <unk> something.",
+          "bertscore_f1": 0.7822345495223999
+        },
+        "tf_bpe_s42": {
+          "prediction": "a man in an orange hat looking at something.",
+          "bertscore_f1": 0.954529345035553
+        },
+        "tf_large_bpe_s42": {
+          "prediction": "a man in an orange hat is suckling at something.",
+          "bertscore_f1": 0.8435145020484924
+        }
+      }
+    },
+    {
+      "index": 42,
+      "source": "Leute sitzen in einem Zug.",
+      "reference": "people sit inside a train.",
+      "source_word_length": 6,
+      "source_oov_count": 0,
+      "outputs": {
+        "gru_base_s42": {
+          "prediction": "people are sitting in a train.",
+          "bertscore_f1": 0.8893335461616516
+        },
+        "gru_wide_fixed_s42": {
+          "prediction": "people are sitting in a train.",
+          "bertscore_f1": 0.8893100619316101
+        },
+        "gru_additive_s42": {
+          "prediction": "people are sitting in a train.",
+          "bertscore_f1": 0.8893418312072754
+        },
+        "tf_base_s42": {
+          "prediction": "people sitting on a train.",
+          "bertscore_f1": 0.8836981058120728
+        },
+        "tf_pre_ls_s42": {
+          "prediction": "people sitting on a train.",
+          "bertscore_f1": 0.883690357208252
+        },
+        "tf_bpe_s42": {
+          "prediction": "people are sitting on a train.",
+          "bertscore_f1": 0.8818613886833191
+        },
+        "tf_large_bpe_s42": {
+          "prediction": "people sitting on a train.",
+          "bertscore_f1": 0.8836995959281921
+        }
+      }
+    },
+    {
+      "index": 137,
+      "source": "Ein paar Bier-Zapfhähne in einer Bar mit Weihnachtsdekoration an der Decke.",
+      "reference": "a bunch of beer pull tabs at a bar with christmas lights on the ceiling.",
+      "source_word_length": 12,
+      "source_oov_count": 2,
+      "outputs": {
+        "gru_base_s42": {
+          "prediction": "a couple of students talking on a cellphone with their hands in the ceiling.",
+          "bertscore_f1": 0.6005963087081909
+        },
+        "gru_wide_fixed_s42": {
+          "prediction": "a couple is talking on a bar with a <unk> in the background.",
+          "bertscore_f1": 0.622408390045166
+        },
+        "gru_additive_s42": {
+          "prediction": "a couple of a couple in a bar with a blanket on the ceiling.",
+          "bertscore_f1": 0.7261483669281006
+        },
+        "tf_base_s42": {
+          "prediction": "a couple <unk> at a bar with <unk> on the ceiling.",
+          "bertscore_f1": 0.6580051779747009
+        },
+        "tf_pre_ls_s42": {
+          "prediction": "a couple of <unk> at a bar with <unk> on the blanket.",
+          "bertscore_f1": 0.5598658323287964
+        },
+        "tf_bpe_s42": {
+          "prediction": "a couple of beer taphies are putting wooden decorations on the blanket.",
+          "bertscore_f1": 0.6145124435424805
+        },
+        "tf_large_bpe_s42": {
+          "prediction": "a couple of beer in a barricadia with christmas decorations on the ceiling.",
+          "bertscore_f1": 0.8167991638183594
+        }
+      }
+    },
+    {
+      "index": 239,
+      "source": "Zwei Männer unterhalten sich auf dem Gehsteig während ein Auto vorbeifährt.",
+      "reference": "two men stop to chat on the sidewalk as a car passes by.",
+      "source_word_length": 12,
+      "source_oov_count": 0,
+      "outputs": {
+        "gru_base_s42": {
+          "prediction": "two men are standing on a sidewalk, while a man is standing on the sidewalk.",
+          "bertscore_f1": 0.5504149198532104
+        },
+        "gru_wide_fixed_s42": {
+          "prediction": "two men are talking to a man on the sidewalk while wearing a bike.",
+          "bertscore_f1": 0.7308449745178223
+        },
+        "gru_additive_s42": {
+          "prediction": "two men are talking on the sidewalk while a car passes by.",
+          "bertscore_f1": 0.9370007514953613
+        },
+        "tf_base_s42": {
+          "prediction": "two men are talking on the sidewalk while a car passes by.",
+          "bertscore_f1": 0.9370054602622986
+        },
+        "tf_pre_ls_s42": {
+          "prediction": "two men are talking on the sidewalk while a car passes by.",
+          "bertscore_f1": 0.9370054602622986
+        },
+        "tf_bpe_s42": {
+          "prediction": "two men are talking on the sidewalk while a car passes by.",
+          "bertscore_f1": 0.9370054602622986
+        },
+        "tf_large_bpe_s42": {
+          "prediction": "two men are talking on the sidewalk while a car passes by.",
+          "bertscore_f1": 0.9370030164718628
+        }
+      }
+    },
+    {
+      "index": 283,
+      "source": "Ein Mann und zwei Frauen diskutieren und trinnken Weißwein",
+      "reference": "one man and two women having a discussion over white wine",
+      "source_word_length": 9,
+      "source_oov_count": 2,
+      "outputs": {
+        "gru_base_s42": {
+          "prediction": "a man and two women are having a discussion of beer.",
+          "bertscore_f1": 0.8347721099853516
+        },
+        "gru_wide_fixed_s42": {
+          "prediction": "a man and two women having a discussion and <unk>.",
+          "bertscore_f1": 0.7204597592353821
+        },
+        "gru_additive_s42": {
+          "prediction": "a man and two women are <unk> and <unk> <unk> <unk>.",
+          "bertscore_f1": 0.4804527461528778
+        },
+        "tf_base_s42": {
+          "prediction": "a man and two women are discussing and discussing <unk>.",
+          "bertscore_f1": 0.6757310628890991
+        },
+        "tf_pre_ls_s42": {
+          "prediction": "a man and two women having a discussion and <unk>.",
+          "bertscore_f1": 0.7204597592353821
+        },
+        "tf_bpe_s42": {
+          "prediction": "a man and two women are having a discussion and all white.",
+          "bertscore_f1": 0.7577671408653259
+        },
+        "tf_large_bpe_s42": {
+          "prediction": "a man and two women are having a discussion white and white.",
+          "bertscore_f1": 0.7443875670433044
+        }
+      }
+    }
+  ],
+  "example_selection": "fixed indices 0,42,137 plus largest additive-attention BERTScore gain/loss versus fixed-context GRU"
+}

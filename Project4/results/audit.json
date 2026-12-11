@@ -1,0 +1,8 @@
+{
+  "all_planned_runs": 27,
+  "all_metrics_present": true,
+  "data_checksums_verified": true,
+  "epoch_train_token_counts_verified": true,
+  "validation_checkpoint_selection_verified": true,
+  "per_sentence_metric_mean_verified": true
+}

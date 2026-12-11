@@ -1,0 +1,22 @@
+{
+  "dataset": "bentrevett/multi30k",
+  "revision": "4589883f3d09d4ef6361784e03f0ead219836469",
+  "direction": "de->en",
+  "splits": {
+    "train": {
+      "rows": 29000,
+      "sha256": "0470ac9091019ae9681a226bb0620c3a2556752ddb01acc070f6ead9699572e5",
+      "fingerprint": "2925d1c083b23a96"
+    },
+    "validation": {
+      "rows": 1014,
+      "sha256": "653987bdb22a55c87cd686721ea335e00edcce6f46540ae113ab3b44164ce9ca",
+      "fingerprint": "dbfa473e07b676fa"
+    },
+    "test": {
+      "rows": 1000,
+      "sha256": "197376873b79a35970116419275337effa972b38274c38fa239913f6d756fb83",
+      "fingerprint": "45e7c18e4344527e"
+    }
+  }
+}

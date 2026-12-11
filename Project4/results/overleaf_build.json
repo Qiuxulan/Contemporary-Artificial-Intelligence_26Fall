@@ -1,0 +1,124 @@
+{
+  "status": "success",
+  "outputFiles": [
+    {
+      "path": "output.aux",
+      "type": "aux",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.chktex",
+      "type": "chktex",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.fdb_latexmk",
+      "type": "file",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.fls",
+      "type": "fls",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.log",
+      "type": "log",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.out",
+      "type": "out",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.pdf",
+      "type": "pdf",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.pdfxref",
+      "type": "pdfxref",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.stderr",
+      "type": "stderr",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.stdout",
+      "type": "stdout",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.synctex.gz",
+      "type": "gz",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    },
+    {
+      "path": "output.xdv",
+      "type": "xdv",
+      "build": "1a2477bac7a-f00213bc5da87ffa"
+    }
+  ],
+  "stats": {
+    "include-image-all": 0,
+    "include-image-optimised": 0,
+    "latexmk-errors": 0,
+    "latex-runs": 2,
+    "latex-runs-with-errors": 0,
+    "latex-runs-2": 1,
+    "latex-runs-with-errors-2": 0,
+    "pdf-size": 425576,
+    "pdf-caching-n-ranges": 0,
+    "pdf-caching-total-ranges-size": 0,
+    "pdf-caching-n-new-ranges": 0,
+    "pdf-caching-new-ranges-size": 0,
+    "pdf-caching-reclaimed-space": 0
+  },
+  "buildId": "1a2477bac7a-f00213bc5da87ffa",
+  "clsiServerId": "clsi-reg-regional-free-c3d-071d",
+  "rootFilePath": "实验报告模板.tex",
+  "buildRef": "eyJmb3JtYXQiOjEsInByb2plY3RJZCI6IjZiMTE2YjhhNmVjOWJhYmQxOTA0Njc3ZCIsImJ1aWxkSWQiOiIxYTI0NzdiYWM3YS1mMDAyMTNiYzVkYTg3ZmZhIiwiY2xzaVNlcnZlcklkIjoiY2xzaS1yZWctcmVnaW9uYWwtZnJlZS1jM2QtMDcxZCIsInVzZXJJZCI6IjY5ZmRhOTc0YzY2YWUwYzYyYjc2NGI4NiIsImZpbGVzIjpbIm91dHB1dC5hdXgiLCJvdXRwdXQuY2hrdGV4Iiwib3V0cHV0LmZkYl9sYXRleG1rIiwib3V0cHV0LmZscyIsIm91dHB1dC5sb2ciLCJvdXRwdXQub3V0Iiwib3V0cHV0LnBkZiIsIm91dHB1dC5wZGZ4cmVmIiwib3V0cHV0LnN0ZGVyciIsIm91dHB1dC5zdGRvdXQiLCJvdXRwdXQuc3luY3RleC5neiIsIm91dHB1dC54ZHYiXX0",
+  "summary": {
+    "status": "success",
+    "builtCleanly": true,
+    "pdfProduced": true,
+    "logRead": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "errors": [],
+    "warnings": [
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      },
+      {
+        "message": "Package fancyhdr Warning: \\headheight is too small (12.0pt):  Make it at least 14.49998pt, for example: \\setlength{\\headheight}{14.49998pt}. You might also make \\topmargin smaller: \\addtolength{\\topmargin}{-2.49998pt}."
+      }
+    ],
+    "undefinedReferences": [],
+    "undefinedCitations": [],
+    "missingFiles": [],
+    "pageCount": 8,
+    "pdfSizeBytes": 105876
+  }
+}

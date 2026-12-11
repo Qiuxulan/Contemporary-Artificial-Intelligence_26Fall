@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "tokenizer": "word",
+  "batch_size": 128,
+  "epochs": 40,
+  "patience": 10,
+  "lr": 0.0016,
+  "schedule": "inverse_sqrt",
+  "warmup_epochs": 2,
+  "label_smoothing": 0.0,
+  "clip": 1.0,
+  "dropout": 0.2,
+  "model": "rnn",
+  "cell": "gru",
+  "attention": "none",
+  "bidirectional": false,
+  "embedding": 256,
+  "hidden": 384,
+  "layers": 2,
+  "parameters": 9062049,
+  "vocab_sizes": [
+    7865,
+    5921
+  ]
+}

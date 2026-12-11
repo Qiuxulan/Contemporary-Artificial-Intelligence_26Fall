@@ -1,0 +1,7 @@
+{
+  "initial_busy_observation_utc": "2026-12-05T17:33:18+00:00",
+  "first_training_start_utc": "2026-12-05T18:03:22.139413+00:00",
+  "wait_seconds": 1804.139413,
+  "all_job_starts_follow_idle_check": true,
+  "completed_job_count": 54
+}

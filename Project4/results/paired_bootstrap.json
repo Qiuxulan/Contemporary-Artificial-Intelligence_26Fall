@@ -1,0 +1,82 @@
+{
+  "gru_base_s42__tf_base_s42": {
+    "resamples": 2000,
+    "seed": 20261205,
+    "unit": "paired test sentence, seed42 checkpoints",
+    "delta_direction": "second minus first",
+    "ci95": {
+      "bleu4": [
+        16.371876040977778,
+        18.891919706264783
+      ],
+      "rougeL": [
+        14.531443794154859,
+        16.491671456710186
+      ],
+      "bertscore_f1": [
+        0.09054073634371161,
+        0.10158088185787201
+      ]
+    }
+  },
+  "gru_base_s42__gru_additive_s42": {
+    "resamples": 2000,
+    "seed": 20261205,
+    "unit": "paired test sentence, seed42 checkpoints",
+    "delta_direction": "second minus first",
+    "ci95": {
+      "bleu4": [
+        9.331333884994189,
+        11.498518024176434
+      ],
+      "rougeL": [
+        9.31172196199676,
+        10.984826359519381
+      ],
+      "bertscore_f1": [
+        0.03590474152341485,
+        0.04634322007745504
+      ]
+    }
+  },
+  "gru_wide_fixed_s42__gru_additive_s42": {
+    "resamples": 2000,
+    "seed": 20261205,
+    "unit": "paired test sentence, seed42 checkpoints",
+    "delta_direction": "second minus first",
+    "ci95": {
+      "bleu4": [
+        8.796116753222073,
+        11.072799698523676
+      ],
+      "rougeL": [
+        8.787223654127008,
+        10.518898328489557
+      ],
+      "bertscore_f1": [
+        0.03323656311556697,
+        0.043589904859662056
+      ]
+    }
+  },
+  "tf_pre_ls_s42__tf_bpe_s42": {
+    "resamples": 2000,
+    "seed": 20261205,
+    "unit": "paired test sentence, seed42 checkpoints",
+    "delta_direction": "second minus first",
+    "ci95": {
+      "bleu4": [
+        1.151353147797021,
+        3.235817819537437
+      ],
+      "rougeL": [
+        0.28839327591529773,
+        1.6865653818907291
+      ],
+      "bertscore_f1": [
+        0.013316992643475533,
+        0.021794534112513066
+      ]
+    }
+  }
+}

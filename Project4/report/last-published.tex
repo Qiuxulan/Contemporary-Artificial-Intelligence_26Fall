@@ -1,0 +1,288 @@
+
+\documentclass[UTF8,a4paper,12pt,fontset=fandol]{ctexart}
+
+% ==========================================
+% 1. 基础宏包
+% ==========================================
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+
+% ==========================================
+% 2. 页面设置
+% ==========================================
+\geometry{
+    a4paper,
+    left=1.2cm,
+    right=1cm,
+    top=2.5cm,
+    bottom=2.4cm
+}
+
+% 正文中文：Fandol 宋体（跨平台）
+% 正文英文：Times 风格字体
+\setmainfont{TeX Gyre Termes}
+
+% 正文字号：小四（12pt）
+\AtBeginDocument{\zihao{-4}}
+
+% 1.5 倍行距
+\setstretch{1.2}
+
+% 段落设置
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% ==========================================
+% 3. 标题格式
+% ==========================================
+\ctexset{
+    section = {
+        format = \heiti\zihao{4},
+        beforeskip = 1.5ex,
+        afterskip = 1ex
+    },
+    subsection = {
+        format = \heiti\zihao{-4},
+        beforeskip = 1ex,
+        afterskip = 0.5ex
+    },
+    subsubsection = {
+        format = \heiti\zihao{-4},
+        beforeskip = 0.8ex,
+        afterskip = 0.4ex
+    }
+}
+
+% ==========================================
+% 4. 图表设置
+% ==========================================
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=quad
+}
+
+% ==========================================
+% 5. 代码设置
+% ==========================================
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    tabsize=4,
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    xleftmargin=1em
+}
+
+% ==========================================
+% 6. 页眉页脚
+% ==========================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{实验报告}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==========================================
+% 7. 超链接
+% ==========================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% ==========================================
+% 正文开始
+% ==========================================
+\begin{document}
+\begin{center}
+{\heiti\zihao{2} Seq2Seq模型的设计与实现}
+\vspace{0.5cm}
+\begin{tabular}{rlrl}
+课程名称： & 当代人工智能 & 实验名称： & 实验四：Seq2Seq \\
+学生姓名： & 待填写 & 学生学号： & 待填写 \\
+\end{tabular}
+\end{center}
+\vspace{0.3cm}
+\section{实验目的}
+在Multi30k德语到英语翻译任务上，完成RNN与Transformer的设计、训练和统一评估。围绕固定长度编码的局限、注意力的作用以及生成质量的优化开展27次独立训练，累计记录1016轮训练。主要比较两种模型在相近参数量下的时间、收敛与性能，并通过对照实验理解结构和训练方法如何影响输出。
+
+\section{实验环境}
+实验使用8张NVIDIA A800-SXM4-80GB，每卡同时运行一项实验。Python 3.12.13，PyTorch 2.12.0+cu132，CUDA 13.2；训练使用FP32并允许TF32。模型与数据处理、运行命令及完整结果保存在代码和README中，逐次结果见results/results.md。
+
+\section{实验原理}
+\subsection{问题定义}
+给定平行语料$\mathcal{D}=\{(x^{(i)},y^{(i)})\}_{i=1}^{N}$，源序列$x=(x_1,\ldots,x_S)$为德语，目标序列$y=(y_1,\ldots,y_T)$为英语。模型按条件概率逐词生成：
+
+\begin{equation}p_\theta(y\mid x)=\prod_{t=1}^{T}p_\theta(y_t\mid y_{<t},x).\end{equation}
+基础RNN用GRU编码源句，以编码器最终状态初始化解码器；LSTM作为循环单元变体。固定长度状态需要同时保存整句信息，句子变长时容易遗漏细节。加性注意力参考Bahdanau等\cite{bahdanau2015}，为每个解码位置计算源端上下文：
+
+\begin{equation}e_{t,s}=v^\top\tanh(W_hh_s+W_qq_{t-1}),\quad \alpha_{t,s}=\operatorname{softmax}_s(e_{t,s}),\quad c_t=\sum_s\alpha_{t,s}h_s.\end{equation}
+将$c_t$与目标词嵌入拼接后输入解码器，输出层同时读取解码状态和上下文。乘性变体参考Luong等\cite{luong2015}，改用$q_{t-1}^{\top}Wh_s$评分；双向GRU则拼接前后向状态并映射到解码器维度。
+
+Transformer通过自注意力与交叉注意力建立序列关系\cite{vaswani2017}：
+
+\begin{equation}\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.\end{equation}
+多头注意力在不同子空间并行计算，再拼接投影；FFN对各位置执行两层线性变换与ReLU。正弦位置编码提供顺序信息，残差连接与LayerNorm组织各子层。目标端使用因果遮罩，源端使用padding遮罩。Pre-LN将归一化移到子层之前，用于比较优化动态\cite{xiong2020}。
+
+\subsection{优化目标}
+训练使用teacher forcing，最小化非padding目标token的平均交叉熵；验证另做自由生成，区分“给定正确前缀的预测能力”和“自行续写的能力”。标签平滑组将硬标签替换为$(1-\varepsilon)\mathbf{1}_{y_t}+\varepsilon/V$，取$\varepsilon=0.1$。同一分词下比较损失时使用不含平滑的NLL，困惑度为$\exp(\mathrm{NLL})$。
+
+\section{实验方法}
+\subsection{数据处理}
+使用指定的bentrevett/multi30k，保持官方29000/1014/1000条训练、验证、测试划分。统一小写，基础词级模型采用Moses分词，词表仅由训练集词频至少2的词构建，德英词表分别7865和5921；加入PAD、BOS、EOS、UNK，按批动态填充，不过滤或截短样本。
+
+子词实验参考BPE方法\cite{sennrich2016}，只用训练集德英文本拟合8000项共享字节级词表，两种语言仍使用独立嵌入。测试源端词级未登录词为454/12103，BPE未登录token为0；源端平均长度由12.10增至14.01。子词减少未知词的同时增加解码步数；其NLL按子词计算，与词级NLL分开解读。
+
+\subsection{模型实现}
+基础GRU为2层、嵌入256维、隐藏状态384维，共9.062M参数；基础Transformer采用3层编码器和3层解码器，宽度256、4头、FFN宽度512、Post-LN，共9.006M参数，相差0.63\%。手写版本自行实现Q/K/V映射、多头拆分、遮罩、FFN、残差及LN，注意力计算使用PyTorch的scaled\_dot\_product\_attention内核。相同权重下与官方版本数值一致，已检查因果性、padding不变性和梯度。
+
+为区分注意力与参数扩张，增加12.084M无注意力GRU，与12.073M加性注意力GRU对照。其余扩展包括LSTM、乘性注意力、双向编码器、Pre-LN、标签平滑、BPE，以及41.724M的较大Transformer；具体结构差异单独记录。
+
+共同配置为batch=128、Adam($\beta_1=0.9,\beta_2=0.98,\epsilon=10^{-9}$)、dropout=0.2、梯度裁剪阈值1，初始学习率$8\times10^{-4}$，前2轮线性warm-up后按步数平方根倒数下降，上限40轮。验证BLEU-4连续10轮不提高则早停；保存首次达到验证最大值的权重。基础两模型各比较$4\times10^{-4}$、$8\times10^{-4}$、$1.6\times10^{-3}$，较大模型取$4\times10^{-4}$。五个关键配置使用seed=42/43/44，其余使用42。
+
+测试统一报告BLEU-1/2/4、ROUGE-L及BERTScore。BLEU采用SacreBLEU默认13a分词与exp平滑；ROUGE-L为默认无词干化句级F1均值；两者乘100。BERTScore按课件使用microsoft/deberta-large-mnli与默认设置，汇总句级F1均值，保持0--1。参考为原始英文句的小写版本，不替换参考中的未知词。
+
+自由生成从BOS开始，直到EOS或80个token；所有配置先报告贪心。束搜索在验证集比较beam=4、长度归一化$((5+T)/6)^\alpha$中$\alpha=0,0.6,1$，并与贪心一起选择后再测试。训练和验证分别计时，测试生成计时不包含BERTScore。
+
+\section{实验结果与分析}
+\subsection{定量结果}
+表\ref{tab:main}为关键配置的三种子均值$\pm$样本标准差，均使用贪心解码。
+
+\begin{table}[H]
+\centering
+\caption{关键模型的统一测试结果（三种子均值；B4与BERT F1另列标准差）}
+\label{tab:main}
+\begin{tabular}{lrrrrr}
+\toprule
+模型 & BLEU-1 & BLEU-2 & BLEU-4 & ROUGE-L & BERT F1 \\
+\midrule
+GRU & 54.91 & 39.30 & 22.33$\pm$0.36 & 52.47 & 0.7577$\pm$0.0015 \\
+Transformer & 69.88 & 57.35 & 39.43$\pm$0.28 & 67.65 & 0.8506$\pm$0.0021 \\
+GRU+注意力 & 64.05 & 50.74 & 33.23$\pm$0.70 & 62.97 & 0.8038$\pm$0.0057 \\
+Pre-LN+平滑 & 69.01 & 56.40 & 38.60$\pm$0.50 & 67.43 & 0.8437$\pm$0.0053 \\
+Pre-LN+平滑+BPE & 71.36 & 58.99 & 41.26$\pm$0.33 & 68.82 & 0.8643$\pm$0.0007 \\
+\bottomrule
+\end{tabular}
+\end{table}
+在相近参数量下，Transformer相对基础GRU的BLEU-4提高17.10分；加性注意力GRU相对固定上下文GRU提高10.90分。两种改动都改变了源句信息到目标位置的传递路径，后续结合长度分层和注意力图检查这种变化体现在哪些输出上。
+
+seed42下，参数几乎相同的宽GRU和注意力GRU分别为22.49和32.48 BLEU-4，差+9.99。相较于只扩大固定状态，按目标位置重新读取源句的效果可由这一对照直接观察。
+
+\begin{table}[H]
+\centering
+\caption{结构与生成优化对照（seed42，贪心）}
+\label{tab:ablation}
+\begin{tabular}{lrrrrr}
+\toprule
+配置 & 参数M & 最佳/实际轮 & 验证B4 & 测试B4 & BERT F1 \\
+\midrule
+LSTM & 10.15 & 36/40 & 22.04 & 22.45 & 0.7542 \\
+宽GRU & 12.08 & 35/40 & 22.14 & 22.49 & 0.7588 \\
+乘性注意力GRU & 11.93 & 38/40 & 30.88 & 31.56 & 0.7984 \\
+双向GRU+注意力 & 17.74 & 20/30 & 34.96 & 35.14 & 0.8188 \\
+注意力GRU+平滑 & 12.07 & 37/40 & 32.94 & 33.08 & 0.8054 \\
+手写Post-LN & 9.01 & 33/40 & 38.04 & 38.48 & 0.8464 \\
+手写Pre-LN & 9.01 & 26/36 & 37.98 & 38.27 & 0.8471 \\
+Pre-LN+平滑 & 9.01 & 35/40 & 38.07 & 38.82 & 0.8476 \\
+再加BPE & 10.11 & 38/40 & 41.59 & 41.03 & 0.8651 \\
+较大BPE Transformer & 41.72 & 24/34 & 41.93 & 41.15 & 0.8625 \\
+\bottomrule
+\end{tabular}
+\end{table}
+手写Transformer从Post-LN改为Pre-LN，BLEU-4变化-0.21；在同一Pre-LN结构上加入标签平滑，变化+0.56。Pre-LN的裁剪前梯度范数低于Post-LN，但测试BLEU没有同步提高；优化动态变平稳与最终生成质量改善，并不是同一件事。
+
+BPE组的三种子平均BLEU-4相对词级Pre-LN+平滑组提高2.65分。较大BPE模型为41.15，相对同种子小BPE模型变化+0.12；其参数量从10.107M增至41.724M。容量、序列长度和正则化共同决定小数据上的表现，参数增加的价值需要同时看训练耗时和泛化结果。
+
+参数扩张约4.13倍后，同种子束搜索BLEU-4仅由42.23变为42.27，BERTScore F1由0.8725变为0.8710。本次较大模型的测试收益有限，小BPE模型已取得接近的质量。
+
+GRU学习率对照由验证集选中0.0016，最佳验证BLEU-4为22.62，测试为23.82。完整候选曲线和原始配置均保留。
+
+Transformer学习率对照由验证集选中0.0008，最佳验证BLEU-4为38.99，测试为39.66。完整候选曲线和原始配置均保留。
+
+\subsection{可视化分析}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/training_dynamics.pdf}
+\caption{五个关键配置的训练NLL、验证NLL、验证BLEU、质量随训练时间的变化、裁剪前梯度范数与训练吞吐。均值曲线取共有轮次，阴影为样本标准差；时间曲线逐次展示。NLL与吞吐按各自token粒度计量。}
+\label{fig:training_dynamics}
+\end{figure}
+基础GRU与Transformer平均训练时间分别为1.47和2.48分钟，总耗时同时受单轮速度与实际轮数影响。Transformer在训练中并行计算目标位置，RNN仍需沿时间递推；两者在自由生成时都必须逐步输出，因此训练吞吐和生成速度应分开观察。
+
+本实现的基础GRU单轮更快，teacher forcing下可用cuDNN整段处理；加入注意力后逐步计算上下文，平均训练时间增至7.87分钟。注意力带来质量收益，也付出了明显的训练成本。
+
+我在这次实验中更关注“模型从哪里获得信息、在哪一步出现误差”。较低的teacher-forced NLL表示正确前缀下的预测改善，自由生成还会累积前面步骤的错误；同样，BLEU强调连续词组匹配，ROUGE-L关注序列重叠，BERTScore比较上下文语义。因此，指标之间的差异本身也能提示哪些表达得到了改善。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/performance.pdf}
+\caption{词面指标与BERTScore的三种子统计、训练成本与质量，以及循环模型的注意力和容量对照。所有指标来自冻结的验证最优权重。}
+\label{fig:performance}
+\end{figure}
+固定seed42权重，对1000条测试句做2000次配对重采样，注意力GRU相对基础GRU的BLEU-4差值95\%区间为[9.33, 11.50]。三种子统计观察训练随机性，句级重采样观察测试样本组成的影响，两者共同补充单次分数。
+
+固定seed42按验证BLEU-4选择最终系统，得到tf\_large\_bpe\_s42，使用验证选定的束搜索，验证BLEU-4为42.79。其测试BLEU-1/2/4为72.13/59.88/42.27，ROUGE-L为69.67，BERTScore F1为0.8710。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/design_decoding.pdf}
+\caption{Transformer结构消融与解码对照。热力图为验证BLEU-4增益；柱图为验证选定解码在测试集上的BLEU-4增益。}
+\label{fig:design_decoding}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/error_patterns.pdf}
+\caption{按相同源句长度和词级未登录词数分层的测试BLEU、生成/参考长度比分布，以及固定上下文与注意力GRU的逐句BERTScore对应关系。括号标注子集样本数。}
+\label{fig:error_patterns}
+\end{figure}
+验证选定的束搜索在测试上使注意力GRU提高2.25 BLEU分，基础Transformer提高0.29分。seed42的基础GRU选择alpha=0，BPE模型选择alpha=1，说明模型与分词改变后，合适的长度偏置也会变化。
+
+基础GRU在源句不超过10词与至少21词的子集上，BLEU-4分别为25.11和12.62。
+
+注意力GRU在源句不超过10词与至少21词的子集上，BLEU-4分别为34.33和20.05。
+
+基础Transformer在源句不超过10词与至少21词的子集上，BLEU-4分别为41.61和29.14。
+
+最长子集有41条句子，三类模型都出现性能下降。源端恰有1个未登录词的253条样本上，BPE与词级Pre-LN+平滑的BLEU-4分别为35.88和31.76；至少2个未登录词的89条样本上，两者为20.21和20.18，BERTScore F1却由0.6838增至0.7268。子词对语义匹配的改善与完整词组的复现程度并不总是同步。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{figures/attention_maps.pdf}
+\caption{固定测试样本42和137的自由生成注意力：加性GRU与手写Transformer最后一层的两个交叉注意力头。纵轴为实际生成词，横轴为源词，颜色范围统一为0--1。}
+\label{fig:attention_maps}
+\end{figure}
+\section{讨论}
+注意力图呈现模型在生成不同目标词时如何分配源端权重，可以辅助检查重复、遗漏与词序调整。不同头的分工也不必完全相同；我把它与生成文本和分层指标一起观察，以区分局部对齐与整句表达质量。
+
+样本42的源句为Leute sitzen in einem Zug，各模型都保留了people、sit和train等主要信息，差异集中在动词形式和介词。样本137则包含Bier-Zapfhähne与Weihnachtsdekoration，词级词表把两处内容映射为UNK。注意力GRU找到了bar和ceiling，但出现a couple of a couple的重复；词级Transformer保留了UNK，并把Decke译成blanket。图中该词的注意力仍集中在decke，说明位置对齐清晰时，语境中的词义选择仍可能出错。
+
+BPE输出中恢复了beer和decorations，但生成了taphies这样的不自然词形，并引入are putting动作，仍把ceiling译为blanket。我因此把“消除UNK”与“表达正确”分开看：子词让模型有机会组合未见词，能否正确组合词形、保留实体与位置关系，还需要结合整句输出判断。完整参考句与各模型预测保存在结果记录中。
+
+\section{实验总结}
+本实验完成了数据预处理、RNN与Transformer构建、训练记录、统一测试和可视化，并围绕注意力、归一化位置、标签平滑、子词和束搜索开展对照。我学会了将参数量、训练时间和性能放在一起比较，也通过输出示例与分层统计追踪误差来源。后续可以在相同数据和预算下进一步研究更长序列的覆盖情况与解码效率。
+
+\begin{thebibliography}{9}
+\bibitem{bahdanau2015} Bahdanau D, Cho K, Bengio Y. Neural Machine Translation by Jointly Learning to Align and Translate. ICLR, 2015.
+\bibitem{luong2015} Luong T, Pham H, Manning C D. Effective Approaches to Attention-based Neural Machine Translation. EMNLP, 2015.
+\bibitem{vaswani2017} Vaswani A, et al. Attention Is All You Need. NeurIPS, 2017.
+\bibitem{sennrich2016} Sennrich R, Haddow B, Birch A. Neural Machine Translation of Rare Words with Subword Units. ACL, 2016.
+\bibitem{xiong2020} Xiong R, et al. On Layer Normalization in the Transformer Architecture. ICML, 2020.
+\end{thebibliography}
+\end{document}

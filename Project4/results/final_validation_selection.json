@@ -1,0 +1,106 @@
+{
+  "criterion": "highest validation BLEU-4 among seed42 systems, including validation-selected decoding",
+  "candidates": [
+    {
+      "name": "gru_base_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 23.16809956167896
+    },
+    {
+      "name": "tf_base_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 40.4533997805324
+    },
+    {
+      "name": "gru_additive_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 34.23202977185255
+    },
+    {
+      "name": "gru_wide_fixed_s42",
+      "mode": "greedy",
+      "validation_bleu4": 22.13820320354966
+    },
+    {
+      "name": "gru_additive_ls_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 35.41421613258373
+    },
+    {
+      "name": "lstm_fixed_s42",
+      "mode": "greedy",
+      "validation_bleu4": 22.035580921737047
+    },
+    {
+      "name": "gru_general_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 33.452490319676556
+    },
+    {
+      "name": "bigru_additive_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 36.7087065942589
+    },
+    {
+      "name": "tf_custom_post_s42",
+      "mode": "greedy",
+      "validation_bleu4": 38.038074929460656
+    },
+    {
+      "name": "tf_custom_pre_s42",
+      "mode": "greedy",
+      "validation_bleu4": 37.98117989093132
+    },
+    {
+      "name": "tf_pre_ls_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 39.32636866972226
+    },
+    {
+      "name": "tf_bpe_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 42.5592438098234
+    },
+    {
+      "name": "gru_lr_low_s42",
+      "mode": "greedy",
+      "validation_bleu4": 17.976991917458168
+    },
+    {
+      "name": "gru_lr_high_s42",
+      "mode": "greedy",
+      "validation_bleu4": 22.62377084415111
+    },
+    {
+      "name": "tf_lr_low_s42",
+      "mode": "greedy",
+      "validation_bleu4": 37.56698780315886
+    },
+    {
+      "name": "tf_lr_high_s42",
+      "mode": "greedy",
+      "validation_bleu4": 38.744179866430095
+    },
+    {
+      "name": "tf_large_bpe_s42",
+      "mode": "beam_selected",
+      "validation_bleu4": 42.78663548463821
+    }
+  ],
+  "selected": {
+    "name": "tf_large_bpe_s42",
+    "mode": "beam_selected",
+    "validation_bleu4": 42.78663548463821
+  },
+  "test_metrics": {
+    "bleu1": 72.1296581124499,
+    "bleu2": 59.87626911992132,
+    "bleu4": 42.272451812969635,
+    "rougeL": 69.67177170727908,
+    "length_ratio": 0.9756672560410878,
+    "empty_rate": 0.0,
+    "bertscore_precision": 0.8753634691238403,
+    "bertscore_recall": 0.8673696517944336,
+    "bertscore_f1": 0.8709689974784851
+  }
+}

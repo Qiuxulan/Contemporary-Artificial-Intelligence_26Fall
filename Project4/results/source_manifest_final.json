@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-05T18:21:48.819664+00:00",
+  "sha256": {
+    "code/data.py": "88901dd80d65f2bccbb94129d404677c80d599bfd7002075d51985b043840910",
+    "code/evaluate.py": "015d4d9d40187d85ef41e1b94a6bc12f0039f347ac0bb586714f7d8fe54bd7f9",
+    "code/generation.py": "79f050b8ed8ebb6633ef5917e9446ce03d8e5558ff41661f668a70356691fad0",
+    "code/metrics.py": "1d5ecac563fff1232dc6417a08ca7097d6ee8468228433955502400f55c23cf5",
+    "code/models.py": "a0dc6a1451441b33cdfdd1b60dd923d8385af7943511c544838680bf7d3d444b",
+    "code/train.py": "377a38d799f40043bc62f69c69138e15675be72e31674fcebabeaddc472604c2"
+  },
+  "post_training_change": "Pin the downloader to the recorded upstream revision; model/training/generation code unchanged after training began."
+}

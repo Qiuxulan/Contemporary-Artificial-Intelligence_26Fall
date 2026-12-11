@@ -1,0 +1,62 @@
+{
+  "checkpoint_epoch": 18,
+  "config": {
+    "seed": 42,
+    "tokenizer": "word",
+    "batch_size": 128,
+    "epochs": 40,
+    "patience": 10,
+    "lr": 0.0008,
+    "schedule": "inverse_sqrt",
+    "warmup_epochs": 2,
+    "label_smoothing": 0.0,
+    "clip": 1.0,
+    "dropout": 0.2,
+    "model": "rnn",
+    "cell": "gru",
+    "attention": "additive",
+    "bidirectional": false,
+    "embedding": 256,
+    "hidden": 384,
+    "layers": 2,
+    "parameters": 12073377,
+    "vocab_sizes": [
+      7865,
+      5921
+    ]
+  },
+  "split": "test",
+  "n": 1000,
+  "decoding": {
+    "beam": 1,
+    "alpha": 0.6,
+    "max_len": 80
+  },
+  "metrics": {
+    "bleu1": 63.112370442174324,
+    "bleu2": 49.733685239605705,
+    "bleu4": 32.47727062695402,
+    "rougeL": 62.29546313267065,
+    "length_ratio": 0.9760882377704808,
+    "empty_rate": 0.0,
+    "bertscore_precision": 0.793965756893158,
+    "bertscore_recall": 0.8028666973114014,
+    "bertscore_f1": 0.7974653244018555
+  },
+  "signatures": {
+    "bleu1": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.3",
+    "bleu2": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.3",
+    "bleu4": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.4.3"
+  },
+  "generation_seconds": 0.23898733034729958,
+  "sentences_per_second": 4184.322233930923,
+  "eos_rate": 1.0,
+  "bertscore": {
+    "model_type": "microsoft/deberta-large-mnli",
+    "hash": "microsoft/deberta-large-mnli_L18_no-idf_version=0.3.12(hug_trans=4.46.3)",
+    "idf": false,
+    "rescale_with_baseline": false,
+    "batch_size": 64,
+    "aggregation": "mean sentence F1"
+  }
+}

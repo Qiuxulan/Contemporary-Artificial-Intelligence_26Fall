@@ -1,0 +1,20 @@
+{
+  "seed": 43,
+  "tokenizer": "word",
+  "batch_size": 128,
+  "epochs": 40,
+  "patience": 10,
+  "lr": 0.0008,
+  "schedule": "inverse_sqrt",
+  "warmup_epochs": 2,
+  "label_smoothing": 0.1,
+  "clip": 1.0,
+  "dropout": 0.2,
+  "model": "transformer",
+  "implementation": "custom",
+  "dim": 256,
+  "layers": 3,
+  "heads": 4,
+  "ff": 512,
+  "pre_ln": true
+}

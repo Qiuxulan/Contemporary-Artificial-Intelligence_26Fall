@@ -1,0 +1,8 @@
+{
+  "best_epoch": 36,
+  "best_val_bleu4": 22.035580921737047,
+  "epochs": 40,
+  "train_seconds": 90.72016561590135,
+  "validation_seconds": 18.635032327845693,
+  "early_stopped": false
+}

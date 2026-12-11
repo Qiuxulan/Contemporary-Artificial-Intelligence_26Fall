@@ -1,0 +1,32 @@
+{
+  "time": "2026-12-05T17:57:46.695670+00:00",
+  "completed": [
+    "官方数据下载并校验29000/1014/1000划分",
+    "训练集词级/BPE词表",
+    "指定BERTScore下载与课件例子复算",
+    "RNN与官方/手写Transformer代码",
+    "11项模型预检与实际维度CPU流水线检查",
+    "27组预设配置与GPU调度",
+    "分析/绘图/模板检查/报告与发布脚本"
+  ],
+  "scheduler_pid": 4095649,
+  "scheduler_exec_session": 16997,
+  "first_gpu_recheck_utc": "2026-12-05T18:03:18+00:00",
+  "gpu_policy": "only idle devices; each occupied device waits 1800s before reinspection",
+  "not_done": [],
+  "report_identity": "姓名、学号未提供，封面保留“待填写”；其余报告内容已完成。",
+  "palette": [
+    "#050C12",
+    "#B5D5DA",
+    "#58C0DB",
+    "#166DA6",
+    "#063467"
+  ],
+  "current_phase": "complete",
+  "training_finished": 27,
+  "last_scheduler_observed": "2026-12-05T18:07:23.180587+00:00",
+  "evaluations": 46,
+  "report_pages": 8,
+  "overleaf_synced": true,
+  "completed_at": "2026-12-05T18:39:10.484308+00:00"
+}
